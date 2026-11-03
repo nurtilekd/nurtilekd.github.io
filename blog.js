@@ -15,7 +15,7 @@
       file: "hello-world.md",
       title: "Hello, World!",
       date: "2026-03-04",
-      description: "Description"
+      description: "Why I started this blog and what I plan to write about."
     }
   ];
 
