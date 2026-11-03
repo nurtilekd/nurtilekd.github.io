@@ -10,10 +10,12 @@
       href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
     <link rel="stylesheet" href="style.css" />
 
-    <!-- Markdown parser (lightweight, used by blog.js) -->
-    <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+    <!-- Markdown parser + math typesetting (used by reader.js / papers.js) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   </head>
   <body>
 
@@ -24,6 +26,7 @@
           <div class="brand-name">nurtilekd</div>
           <nav class="site-nav" aria-label="Main">
             <a href="#home">Home</a>
+            <a href="#papers">Papers</a>
             <a href="#blog">Blog</a>
           </nav>
         </div>
@@ -104,6 +107,20 @@
         </div>
       </section>
 
+      <!-- ─── Papers ─────────────────────────────────────────────────────── -->
+      <section id="papers">
+        <div class="container">
+          <h2 class="section-title">Papers</h2>
+          <p class="section-intro">
+            Reading notes on foundational machine learning papers: the problem each one
+            solves, its core idea in my own words, the key equations, and the parts I'm
+            still working to understand.
+          </p>
+          <ul class="status-legend" id="paperLegend" aria-label="Reading status"></ul>
+          <div id="paperIndex"></div>
+        </div>
+      </section>
+
       <!-- ─── Blog ───────────────────────────────────────────────────────── -->
       <section id="blog">
         <div class="container">
@@ -152,6 +169,8 @@
     </main>
 
     <script src="theme.js"></script>
+    <script src="reader.js"></script>
     <script src="blog.js"></script>
+    <script src="papers.js"></script>
   </body>
 </html>
