@@ -20,7 +20,6 @@
       authors: "Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun",
       year: 2015,
       topic: "basics",
-      status: "pass2",
       url: "https://arxiv.org/abs/1512.03385"
     },
     {
@@ -29,14 +28,13 @@
       authors: "S. Keshav",
       year: 2007,
       topic: "meta",
-      status: "pass2",
       url: "https://web.stanford.edu/class/cs114/reading-keshav.pdf"
     }
   ];
 
   /* Topics, in the order they appear on the page */
   var topics = [
-    { id: "meta",       label: "On reading papers" },
+    { id: "meta", label: "On research" },
     { id: "basics",     label: "Deep learning basics" },
     { id: "sequences",  label: "Sequences & attention" },
     { id: "language",   label: "Language models" },
@@ -133,7 +131,6 @@
           '<span class="paper-row-meta">' + esc(shortAuthors(p.authors)) + ' · ' + esc(p.year) + '</span>' +
         '</a>' +
         '<div class="paper-row-side">' +
-          badge(p.status) +
           sourceLink(p, "paper-row-source") +
         '</div>' +
       '</li>'
@@ -244,7 +241,6 @@
           '<h1>' + esc(p.title) + '</h1>' +
           '<div class="paper-head-byline">' + esc(p.authors) + ' · ' + esc(p.year) + '</div>' +
           '<div class="paper-head-actions">' +
-            badge(p.status) +
             sourceLink(p, "paper-head-source", "Read the paper") +
           '</div>' +
         '</header>'
@@ -256,6 +252,5 @@
      INIT
      ════════════════════════════════════════════════════════════════════ */
 
-  renderLegend();
   renderIndex();
 })();
