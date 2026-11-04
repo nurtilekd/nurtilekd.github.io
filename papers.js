@@ -9,19 +9,10 @@
      Metadata only — reading notes live in  papers/<file>.md
      To add a paper: create the .md file, then add an entry here.
        topic   one of the ids in `topics` below
-       status  "pass1" | "pass2" | "implemented"
        url     link to the original (arXiv abstract or PDF)
      ════════════════════════════════════════════════════════════════════ */
 
   var papers = [
-    {
-      file: "resnet.md",
-      title: "Deep Residual Learning for Image Recognition",
-      authors: "Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun",
-      year: 2015,
-      topic: "basics",
-      url: "https://arxiv.org/abs/1512.03385"
-    },
     {
       file: "how-to-read-a-paper.md",
       title: "How to Read a Paper",
@@ -34,7 +25,7 @@
 
   /* Topics, in the order they appear on the page */
   var topics = [
-    { id: "meta", label: "On research" },
+    { id: "meta",       label: "On research" },
     { id: "basics",     label: "Deep learning basics" },
     { id: "sequences",  label: "Sequences & attention" },
     { id: "language",   label: "Language models" },
@@ -42,20 +33,14 @@
     { id: "vision",     label: "Vision" }
   ];
 
-  var statuses = {
-    pass1:       { label: "Pass 1",      desc: "read for the main idea" },
-    pass2:       { label: "Pass 2",      desc: "worked through the details and math" },
-    implemented: { label: "Implemented", desc: "reproduced in code" }
-  };
-
-  var indexEl  = document.getElementById("paperIndex");
-  var legendEl = document.getElementById("paperLegend");
-  var esc      = Reader.esc;
+  var indexEl = document.getElementById("paperIndex");
+  var esc     = Reader.esc;
 
   /* ════════════════════════════════════════════════════════════════════════
      ORDER BY TOPIC
      ──────────────────────────────────────────────────────────────────────
      `ordered` is the display order (also used for prev / next).
+     Topics with no papers are hidden.
      Papers with an unknown topic land in "Other" instead of vanishing.
      ════════════════════════════════════════════════════════════════════ */
 
@@ -89,14 +74,6 @@
      SMALL PIECES
      ════════════════════════════════════════════════════════════════════ */
 
-  function badge(status) {
-    var s = statuses[status];
-    var key = s ? status : "unknown";
-    return '<span class="status-badge status-' + key + '">' +
-             esc(s ? s.label : status) +
-           '</span>';
-  }
-
   function sourceLink(p, className, text) {
     if (!p.url) return "";
     var label = text || (/arxiv\.org/.test(p.url) ? "arXiv" : "PDF");
@@ -114,12 +91,6 @@
   /* ════════════════════════════════════════════════════════════════════════
      RENDER INDEX (grouped list on the main page)
      ════════════════════════════════════════════════════════════════════ */
-
-  function renderLegend() {
-    legendEl.innerHTML = Object.keys(statuses).map(function (key) {
-      return '<li>' + badge(key) + '<span>' + esc(statuses[key].desc) + '</span></li>';
-    }).join("");
-  }
 
   function renderRow(i) {
     var p = ordered[i];
@@ -212,7 +183,7 @@
     }
   }
 
-  /* [[resnet]] → link to that paper's notes; plain text if it doesn't exist */
+  /* [[slug]] → link to that paper's notes; plain text if it doesn't exist */
   function paperLink(slug, label) {
     slug  = slug.trim();
     label = label && label.trim();
