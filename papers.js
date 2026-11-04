@@ -22,11 +22,21 @@
       topic: "basics",
       status: "pass2",
       url: "https://arxiv.org/abs/1512.03385"
+    },
+    {
+      file: "how-to-read-a-paper.md",
+      title: "How to Read a Paper",
+      authors: "S. Keshav",
+      year: 2007,
+      topic: "meta",
+      status: "pass2",
+      url: "https://web.stanford.edu/class/cs114/reading-keshav.pdf"
     }
   ];
 
   /* Topics, in the order they appear on the page */
   var topics = [
+    { id: "meta",       label: "On reading papers" },
     { id: "basics",     label: "Deep learning basics" },
     { id: "sequences",  label: "Sequences & attention" },
     { id: "language",   label: "Language models" },
