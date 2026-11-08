@@ -19,8 +19,9 @@
     }
   ];
 
-  var grid = document.getElementById("postGrid");
-  var esc  = Reader.esc;
+  var grid     = document.getElementById("postGrid");
+  var esc      = Reader.esc;
+  var niceDate = Reader.niceDate;
 
   /* ════════════════════════════════════════════════════════════════════════
      RENDER POST CARDS
@@ -63,16 +64,6 @@
              '<div class="reader-date">' + niceDate(p.date) + '</div>';
     }
   });
-
-  /* ════════════════════════════════════════════════════════════════════════
-     HELPERS
-     ════════════════════════════════════════════════════════════════════ */
-
-  function niceDate(iso) {
-    var p = iso.split("-");
-    var m = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-    return m[parseInt(p[1], 10) - 1] + " " + parseInt(p[2], 10) + ", " + p[0];
-  }
 
   /* ════════════════════════════════════════════════════════════════════════
      INIT

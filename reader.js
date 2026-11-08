@@ -317,12 +317,19 @@ var Reader = (function () {
       .replace(/'/g, "&#39;");
   }
 
+  function niceDate(iso) {
+    var p = iso.split("-");
+    var m = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    return m[parseInt(p[1], 10) - 1] + " " + parseInt(p[2], 10) + ", " + p[0];
+  }
+
   return {
     register: register,
     open:     open,
     find:     find,
     slugOf:   slugOf,
     hrefFor:  hrefFor,
-    esc:      esc
+    esc:      esc,
+    niceDate: niceDate
   };
 })();

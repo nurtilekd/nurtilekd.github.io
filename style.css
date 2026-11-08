@@ -8,6 +8,11 @@
   --btn-border: rgba(255, 255, 255, 0.18);
   --card: rgba(255, 255, 255, 0.08);
   --card-border: rgba(255, 255, 255, 0.18);
+  --code-keyword: #8ab4f8;
+  --code-builtin: #f0c987;
+  --code-string: #a5d6a7;
+  --code-number: #f2a88a;
+  --code-comment: rgba(255, 255, 255, 0.5);
 
   --radius: 12px;
   --header-h: 76px;
@@ -26,6 +31,11 @@ body.light {
   --btn-border: rgba(0, 0, 0, 0.12);
   --card: rgba(0, 0, 0, 0.05);
   --card-border: rgba(0, 0, 0, 0.12);
+  --code-keyword: #1a56b0;
+  --code-builtin: #805300;
+  --code-string: #1b7339;
+  --code-number: #a8431f;
+  --code-comment: rgba(0, 0, 0, 0.55);
 }
 
 /* ─── Reset ──────────────────────────────────────────────────────────────── */
@@ -270,7 +280,7 @@ section {
 .post-grid {
   display: grid;
   gap: 1rem;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
 }
 
 .post-card {
@@ -467,6 +477,31 @@ section {
 
   .paper-row-side {
     padding: 0 1rem 0.85rem;
+  }
+}
+
+/* four nav links need the brand's space on phones */
+@media (max-width: 480px) {
+  .brand-name {
+    display: none;
+  }
+
+  .topbar-inner {
+    gap: 0.5rem;
+  }
+
+  .site-nav {
+    gap: 0;
+    flex-wrap: nowrap;
+  }
+
+  .site-nav a {
+    padding-left: 0.3rem;
+    padding-right: 0.3rem;
+  }
+
+  .theme-toggle {
+    flex-shrink: 0;
   }
 }
 
@@ -728,6 +763,31 @@ body.reader-open {
 .reader-content pre code {
   background: none;
   padding: 0;
+}
+
+/* code colours (highlight.js) */
+.hljs-keyword,
+.hljs-literal,
+.hljs-meta {
+  color: var(--code-keyword);
+}
+
+.hljs-built_in,
+.hljs-title {
+  color: var(--code-builtin);
+}
+
+.hljs-string {
+  color: var(--code-string);
+}
+
+.hljs-number {
+  color: var(--code-number);
+}
+
+.hljs-comment {
+  color: var(--code-comment);
+  font-style: italic;
 }
 
 .reader-content blockquote {
